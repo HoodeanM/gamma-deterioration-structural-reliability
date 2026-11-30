@@ -1,6 +1,7 @@
 # Stochastic Gamma-Process Deterioration & Time-Dependent Structural Reliability (Python)
 
 A clean, reproducible Python benchmark modelling **monotonic structural deterioration** (such as RC bridge-column capacity loss) via a **non-stationary Gamma process**, evaluating **time-dependent threshold-exceedance probability $P_f(t)$ and reliability index $\beta(t)$**, and solving **renewal-based preventive maintenance optimisation** over a 50-year service life.
+| [gamma-deterioration-structural-reliability](https://github.com/HoodeanM/gamma-deterioration-structural-reliability) | Python | Non-stationary gamma-process deterioration modelling, Monte Carlo reliability assessment, and renewal-based maintenance optimisation. | van Noortwijk (2009) · Pandey et al. (2009) |
 
 ## Formulation
 
