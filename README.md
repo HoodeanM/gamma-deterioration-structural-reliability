@@ -1,6 +1,6 @@
 # Stochastic Gamma-Process Deterioration & Time-Dependent Structural Reliability (Python)
 
-A clean, reproducible Python benchmark modelling **monotonic structural deterioration** (such as RC bridge-column capacity loss) via a **non-stationary Gamma process**, evaluating **time-dependent failure probability $P_f(t)$ and reliability index $\beta(t)$**, and solving **renewal-based preventive maintenance optimization** over a 50-year service life.
+A clean, reproducible Python benchmark modelling **monotonic structural deterioration** (such as RC bridge-column capacity loss) via a **non-stationary Gamma process**, evaluating **time-dependent threshold-exceedance probability $P_f(t)$ and reliability index $\beta(t)$**, and solving **renewal-based preventive maintenance optimisation** over a 50-year service life.
 
 ## Formulation
 
@@ -8,25 +8,32 @@ Cumulative structural deterioration $X(t)$ is modelled as an independent-increme
 
 $$X(t) \sim \mathrm{Gamma}\big(\alpha(t) = a t^b,\; \lambda\big), \qquad P_f(t) = P\big(X(t) \ge \rho_{\text{crit}}\big)$$
 
-Given preventive intervention cost $C_p$ and failure consequence cost $C_f$, the renewal-theory expected life-cycle cost rate for an age-based preventive interval $T_p$ is minimized over $T_p$:
+Given preventive intervention cost $C_p$ and failure consequence cost $C_f$, the renewal-theory expected life-cycle cost rate for an age-based preventive interval $T_p$ is minimised over $T_p$:
 
 $$E[C(T_p)] = \frac{C_p R(T_p) + C_f \big(1 - R(T_p)\big)}{\int_0^{T_p} R(u)\,du}$$
 
+## Model assumptions and limitations
+
+- This is an illustrative, uncalibrated benchmark, not a validated model of a particular structure. The gamma process has non-negative, independent increments and a time-dependent shape function. Its rate is `lam` (scale = 1/lam).
+- Failure means exceedance of a prescribed deterioration threshold, not demonstrated structural collapse. The process is unbounded; a fractional capacity-loss interpretation requires additional physical modelling. The percentage plots express the deterioration variable in percentage units, not bounded measured capacity loss.
+- Renewal cycles assume instantaneous, perfect restoration, identical independent cycles and constant costs; discounting, inspection costs and imperfect repairs are excluded. The objective is a long-run expected renewal cost rate, not total discounted cost over 50 years. The horizon bounds the candidate grid, and the optimum is a grid minimum.
+- At zero failure probability the reliability index is +infinity; at unit probability it is -infinity. Non-finite indices are omitted from plots. Numerically underflowed tail probabilities may also yield infinite values.
+
 ## Results
 
-### Stochastic Capacity-Loss Paths & Time-Dependent Reliability
+### Stochastic Deterioration Paths & Time-Dependent Reliability
 ![Gamma Deterioration and Time-Dependent Reliability](results/gamma_deterioration_and_reliability.png)
 
-### Renewal-Based Life-Cycle Maintenance Optimization
-![Life-Cycle Cost Optimization](results/lifecycle_cost_optimization.png)
+### Renewal-Based Life-Cycle Maintenance Optimisation
+![Life-Cycle Cost Optimisation](results/lifecycle_cost_optimization.png)
 
 ## Quick Start
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements-dev.txt
 python gamma_reliability.py
 python run_study.py
-pytest -v
+python -m pytest -v
 ```
 
 ### Python Usage
